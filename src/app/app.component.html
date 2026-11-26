@@ -1,0 +1,86 @@
+<section class="container">
+  <header>
+    <h1>Media Watch List</h1>
+    <p class="subtitle">Keeping track of the media I want to watch.</p>
+    <nav class="filters">
+      <button
+        type="button"
+        [class.active]="selectedMedium === 'All'"
+        (click)="setFilter('All')">
+        All
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedMedium === 'Movies'"
+        (click)="setFilter('Movies')">
+        Movies
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedMedium === 'Series'"
+        (click)="setFilter('Series')">
+        Series
+      </button>
+    </nav>
+  </header>
+
+  <form class="add-form" (ngSubmit)="addItem()">
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="newName"
+      placeholder="Title..."
+      required>
+    <select name="medium" [(ngModel)]="newMedium">
+      <option value="Movies">Movies</option>
+      <option value="Series">Series</option>
+    </select>
+    <select name="category" [(ngModel)]="newCategory">
+      <option value="Action">Action</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Science Fiction">Science Fiction</option>
+    </select>
+    <input
+      type="number"
+      name="year"
+      [(ngModel)]="newYear"
+      placeholder="Year"
+      class="year-input">
+    <button type="submit">Add</button>
+  </form>
+
+  <section class="media-grid">
+    <article
+      *ngFor="let item of filteredItems"
+      class="card"
+      [class.medium-movies]="item.medium === 'Movies'"
+      [class.medium-series]="item.medium === 'Series'">
+      <div class="card-header">
+        <h2>{{ item.name }}</h2>
+        <button
+          type="button"
+          class="fav-btn"
+          [class.is-favorite]="item.isFavorite"
+          (click)="toggleFavorite(item)"
+          title="Toggle favorite">
+          {{ item.isFavorite ? '★' : '☆' }}
+        </button>
+      </div>
+      <div class="card-meta">
+        <span class="badge">{{ item.medium }}</span>
+        <span>{{ item.category }}</span>
+        <span *ngIf="item.year">• {{ item.year }}</span>
+      </div>
+      <div class="card-footer">
+        <span class="watched" *ngIf="item.watchedOn">
+          Watched on {{ item.watchedOn | date: 'shortDate' }}
+        </span>
+        <span class="watched" *ngIf="!item.watchedOn">Not watched yet</span>
+        <button type="button" class="delete-btn" (click)="deleteItem(item.id)">
+          Remove
+        </button>
+      </div>
+    </article>
+  </section>
+</section>
